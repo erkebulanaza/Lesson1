@@ -48,7 +48,7 @@ public class GadgetController(GadgetServices services) : ControllerBase
     [HttpGet("name")]
     public IActionResult GetByName([FromQuery]string name)
     {
-        var gadgets = services.GetByName(name);
+        var gadgets = services.GetByName(name.Trim());
         string gadgetsHtml = "";
         foreach (var gadget in gadgets)
         {
@@ -98,5 +98,26 @@ public class GadgetController(GadgetServices services) : ControllerBase
         string templateSuccess = System.IO.File.ReadAllText("wwwroot/gadgets.html");
         string htmlSuccess = templateSuccess.Replace("@Gadgets@", gadgetsHtml);
         return Content(htmlSuccess, "text/html");
+    }
+    
+    [HttpPost("update")]
+    public IActionResult Update([FromForm] int id, [FromForm] string name, [FromForm] string description)
+    {
+        var updated = services.Update(id, name.Trim(), description.Trim());
+
+        if (updated)
+        {
+            string gadgetsHtml = $"Гаджет с id {id} успешно обновлён: {name} - {description}";
+            string template = System.IO.File.ReadAllText("wwwroot/gadgets.html");
+            string html = template.Replace("@Gadgets@", gadgetsHtml);
+            return Content(html, "text/html");
+        }
+        else
+        {
+            string errorHtml = $"<li>Гаджет с id {id} не найден</li>";
+            string template = System.IO.File.ReadAllText("wwwroot/gadgets.html");
+            string html = template.Replace("@Gadgets@", errorHtml);
+            return Content(html, "text/html");
+        }
     }
 }

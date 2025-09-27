@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обновление гаджета</title>
+</head>
+<body>
+<h1>Обновить гаджет</h1>
+<form action="/api/gadget/update" method="post">
+    <label for="id">ID гаджета:</label>
+    <input type="number" name="id" id="id" required>
+    <label for="name">Название:</label>
+    <input type="text" name="name" id="name" required>
+    <label for="description">Описание:</label>
+    <input type="text" name="description" id="description" required>
+    <button type="submit">Обновить</button>
+</form>
+</body>
+</html>

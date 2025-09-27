@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Dapper;
 using HW59.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -59,4 +58,15 @@ public class GadgetServices
         _connection.Execute(deleteQuery, new {id = id});
         return true;
     }
+    
+    public bool Update(int id, string name, string description)
+    {
+        var updateQuery = $@"UPDATE gadgets
+                                            SET name = @name,
+                                            description = @description
+                                            WHERE id = @id";
+        var rowsAffected = _connection.Execute(updateQuery, new { id, name, description });
+        return rowsAffected > 0;
+    }
+
 }
